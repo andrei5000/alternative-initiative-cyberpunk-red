@@ -30,9 +30,7 @@ def handle_round():
     
     for i in range(0, len(initiative_order)):
         chr = initiative_order[i]
-        name = chr.name
-        current_init = chr.current_init
-        speed = chr.speed
+        name, current_init, speed = chr.name, chr.current_init, chr.speed
         
         initiative_roll:int = rand.randint(1, 6) + rand.randint(1, 6) + rand.randint(1, 6)
         
@@ -64,8 +62,8 @@ if __name__ == "__main__":
             if DEBUG: print(added_character.to_string())
             
     #take input until the user types "exit"
+    print("Commands: c - next round, exit - exit, add <name> <speed> <reflex> <move> - add character, rm <name> - remove character", "debug - toggle debug mode")
     round = 0
-    print("Commands: c - next round, x - exit, add <name> <speed> <reflex> <move> - add character, rm <name> - remove character", "debug - toggle debug mode")
     while True:
         usr_input = input()
         
@@ -80,7 +78,7 @@ if __name__ == "__main__":
                 print("Round " + str(round))
                 handle_round()
             
-            case "x":
+            case "exit":
                 break
             
             case "add":
@@ -88,10 +86,7 @@ if __name__ == "__main__":
                 try:
                     if len(args) != 4:
                         raise ValueError("Invalid number of arguments for 'add' command")
-                    name = args[0]
-                    speed = int(args[1])
-                    reflex = int(args[2])
-                    move = int(args[3])
+                    name, speed, reflex, move = args
                     added_character = character(name, speed, reflex, move)
                     initiative_order.append(added_character)
                     print("Added character: " + added_character.to_string())
